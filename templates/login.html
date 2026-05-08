@@ -1,19 +1,137 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Login </title>
+    <title>Login - Portal SENAI</title>
+    <style>
+        /* Reset básico para remover margens padrão do navegador */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Centraliza o conteúdo na tela e define um fundo cinza claro */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f5f7;
+        }
+
+        /* Estilo do "Card" de login */
+        .login-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            /* Detalhe visual com a cor vermelha do SENAI no topo */
+            border-top: 6px solid #e30613; 
+        }
+
+        .login-container h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* Agrupamento dos campos de input e labels */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        /* Muda a cor da borda para vermelho SENAI quando o usuário clica no campo */
+        .input-group input:focus {
+            border-color: #e30613;
+            outline: none;
+        }
+
+        /* Estilo do Botão */
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #e30613; /* Vermelho SENAI */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        /* Efeito ao passar o mouse por cima do botão (um vermelho mais escuro) */
+        button:hover {
+            background-color: #b3040f; 
+        }
+
+        /* Estilo do link de cadastro */
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #e30613; /* Vermelho SENAI */
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .register-link a:hover {
+            color: #b3040f;
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
-    <h1> Login </h1>
-    <form action="/login" method="post">
-        Email: <input type="email" name="email">
-        <br><br>
-        Senha: <input type="password" name="senha">
-        <br><br>
-        <button type="submit"> Entrar </button>
+
+    <div class="login-container">
+        <h1> Login </h1>
+        <form action="/login" method="post">
+            
+            <div class="input-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+            </div>
+            
+            <button type="submit">Entrar</button>
+
+        </form>
         
-    </form>
+        <div class="register-link">
+            <a href="/cadastro">Não tem uma conta? Cadastre-se aqui.</a>
+        </div>
+    </div>
+
 </body>
 </html>

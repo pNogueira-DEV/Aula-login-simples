@@ -3,21 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Cadastro </title>
+    <title>Cadastro - Portal SENAI</title>
+    <style>
+        /* Reset básico */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Centraliza o card na tela */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f5f7;
+        }
+
+        /* Estilo do Card principal */
+        .auth-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            border-top: 6px solid #e30613; /* Vermelho SENAI */
+        }
+
+        .auth-container h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* Estrutura dos inputs */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #e30613; /* Borda vermelha ao focar */
+            outline: none;
+        }
+
+        /* Estilo do botão */
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #e30613; /* Vermelho SENAI */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #b3040f;
+        }
+
+        /* Estilo do link de redirecionamento */
+        .redirect-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .redirect-link a {
+            color: #e30613;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .redirect-link a:hover {
+            color: #b3040f;
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
-    <h1> Cadastro </h1>
 
-    <form action="/cadastro" method="post">
-        Email: <input type="email" name="email">
-        <br><br>
-        Senha: <input type="password" name="senha">
-        <br><br>
-        <button type="submit"> Cadastrar </button>
+    <div class="auth-container">
+        <h1>Cadastro</h1>
+        <form action="/cadastro" method="post">
+            
+            <div class="input-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
+            </div>
+
+            <div class="input-group">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" placeholder="Crie uma senha" required>
+            </div>
+            
+            <button type="submit">Cadastrar</button>
+            {% if erro %}
+                <p style="color: red"> {{erro}} </p>    
+            {% endif %}
+        <br>
+
+        </form>
 
 
+        <div class="redirect-link">
+            <a href="/login">Já tem uma conta? Faça login aqui.</a>
+        </div>
+    </div>
 
-    </form>
-    
 </body>
 </html>

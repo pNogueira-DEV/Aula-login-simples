@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Inicial - Portal SENAI</title>
+    <style>
+        /* Reset básico */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f5f7;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Estilo do Cabeçalho (Menu Superior) */
+        header {
+            background-color: #e30613; /* Vermelho SENAI */
+            color: #ffffff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Container de navegação para alinhar os botões */
+        header nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        header nav a.nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: opacity 0.3s;
+        }
+
+        header nav a.nav-link:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* Botão de Cadastro no Menu */
+        header nav a.btn-nav-cadastro {
+            background-color: #ffffff;
+            color: #e30613;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header nav a.btn-nav-cadastro:hover {
+            background-color: #f4f5f7;
+            color: #b3040f;
+        }
+
+        /* Estilo da Área Principal (Conteúdo) */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .welcome-card {
+            background-color: #ffffff;
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            border-top: 6px solid #e30613;
+        }
+
+        .welcome-card h1 {
+            color: #e30613;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .welcome-card p {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Organização dos botões no centro da tela */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap; /* Permite que os botões quebrem linha em telas muito pequenas */
+        }
+
+        /* Estilo base para os botões centrais */
+        .btn-action {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Botão de Login (Preenchido) */
+        .btn-login {
+            background-color: #e30613;
+            color: #ffffff;
+            border: 2px solid #e30613;
+        }
+
+        .btn-login:hover {
+            background-color: #b3040f;
+            border-color: #b3040f;
+        }
+
+        /* Botão de Cadastro (Contornado / Outline) */
+        .btn-cadastro {
+            background-color: transparent;
+            color: #e30613;
+            border: 2px solid #e30613;
+        }
+
+        .btn-cadastro:hover {
+            background-color: #e30613;
+            color: #ffffff;
+        }
+
+        /* Estilo do Rodapé */
+        footer {
+            background-color: #333;
+            color: #ffffff;
+            text-align: center;
+            padding: 15px 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Portal SENAI</div>
+        <nav>
+            <a href="#" class="nav-link">Início</a>
+            <a href="/login" class="nav-link">Login</a>
+            <a href="/cadastro" class="btn-nav-cadastro">Cadastre-se</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="welcome-card">
+            <h1>Bem-vindo ao Portal do SENAI</h1>
+            <p>Acesse sua conta para explorar nossos cursos e materiais, ou crie um novo cadastro para iniciar sua jornada de aprendizado conosco.</p>
+            
+            <div class="action-buttons">
+                <a href="/login" class="btn-action btn-login">Fazer Login</a>
+                <a href="/cadastro" class="btn-action btn-cadastro">Criar Conta</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Portal SENAI. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
